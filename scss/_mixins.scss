@@ -1,0 +1,108 @@
+// ============================================
+// MIXINS - Modern Art Gallery
+// ============================================
+
+// Breakpoints (Mobile First)
+@mixin tablet {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: 1200px) {
+    @content;
+  }
+}
+
+// Typography mixins (Official Specs)
+@mixin heading-1 {
+  font-family: $font-heading;
+  font-size: $font-size-h1-mobile;
+  font-weight: 900;
+  line-height: 0.9167; // 88px / 96px
+  text-transform: uppercase;
+  
+  @include tablet {
+    font-size: $font-size-h1-tablet; // 70px
+    line-height: 1; // 70px / 70px
+  }
+  
+  @include desktop {
+    font-size: $font-size-h1-desktop; // 96px
+    line-height: 0.9167; // 88px / 96px
+  }
+}
+
+@mixin heading-2 {
+  font-family: $font-heading;
+  font-size: $font-size-h2-mobile;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  
+  @include tablet {
+    font-size: $font-size-h2-tablet;
+  }
+  
+  @include desktop {
+    font-size: $font-size-h2-desktop;
+  }
+}
+
+@mixin heading-3 {
+  font-family: $font-heading;
+  font-size: $font-size-h3-mobile;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  
+  @include tablet {
+    font-size: $font-size-h3-tablet;
+  }
+}
+
+@mixin body-text {
+  font-family: $font-body;
+  font-size: $font-size-body-mobile; // 18px (Body S)
+  font-weight: 300;
+  line-height: 1.5556; // 28px / 18px
+  
+  @include desktop {
+    font-size: $font-size-body-desktop; // 22px (Body M)
+    line-height: 1.4545; // 32px / 22px
+  }
+}
+
+@mixin button-text {
+  font-family: $font-heading;
+  font-size: $font-size-button;
+  font-weight: 800;
+  letter-spacing: 0.2273em;
+  text-transform: uppercase;
+}
+
+// Container
+@mixin container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding-left: $container-padding;
+  padding-right: $container-padding;
+  
+  @include tablet {
+    padding-left: $spacing-lg;
+    padding-right: $spacing-lg;
+  }
+  
+  @include desktop {
+    padding-left: $spacing-xxl;
+    padding-right: $spacing-xxl;
+  }
+}

@@ -1,0 +1,657 @@
+// ============================================
+// LAYOUT - Modern Art Gallery
+// ============================================
+
+// ============================================
+// HERO SECTION
+// ============================================
+.hero {
+  // MOBILE: Stacked - Image, Title (black on white), Content
+  display: flex;
+  flex-direction: column;
+  
+  &__image {
+    width: 100%;
+    order: 1;
+    
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+  }
+  
+  &__title-block {
+    padding: $spacing-md $container-padding $spacing-sm; // Móvil: 32px arriba, 24px abajo
+    background-color: $color-white;
+    order: 2;
+    
+    @include tablet {
+      padding: 0 0 $spacing-lg; // Tablet/desktop: sin padding lateral
+    }
+  }
+  
+  &__title {
+    color: $color-black;
+    font-family: $font-heading;
+    font-weight: 900;
+    text-transform: uppercase;
+    max-width: none;
+    font-size: 2.5rem; // Móvil: 40px (reducido de 3.5rem)
+    line-height: 0.9;
+    white-space: pre-line; // Respetar saltos de línea del HTML
+    
+    @include tablet {
+      font-size: 3.5rem; // Tablet/desktop: tamaño original
+      line-height: 0.95;
+    }
+  }
+  
+  &__content {
+    padding: 0 $container-padding $spacing-xl; // Móvil: sin padding-top
+    order: 3;
+    
+    @include tablet {
+      padding: $spacing-xl $spacing-lg; // Tablet/desktop: padding original
+    }
+  }
+  
+  &__description {
+    margin-bottom: $spacing-lg;
+    white-space: pre-line; // Respetar saltos de línea del HTML
+    
+    @include desktop {
+      max-width: 350px;    // ← Ancho del original (aprox)
+      margin-bottom: $spacing-xl;
+    }
+  }
+  
+  // TABLET: Image left, Content right
+  @include tablet {
+    display: grid;
+    grid-template-columns: 57% 43%;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+    
+    &__image {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      height: 100%;
+      
+      img {
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    
+    &__title-block {
+      grid-column: 2;
+      grid-row: 1;
+      padding: $spacing-xl $spacing-lg 0;
+      background-color: transparent;
+      align-self: start;
+      margin-left: -90px; // Alinear con el botón
+      transform: translateY(80px); // Bajar 80px sin afectar a otros elementos
+    }
+    
+    &__title {
+      color: $color-black;
+      font-size: 3.5rem;
+      line-height: 0.95;
+      white-space: nowrap; // Forzar 2 líneas: Modern / Art Gallery
+    }
+    
+    &__content {
+      grid-column: 2;
+      grid-row: 2;
+      padding: $spacing-lg;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+    
+    &__description {
+      max-width: none;
+      margin-bottom: $spacing-lg;
+      margin-left: -90px; // Alinear con el título y el botón
+      padding-top: 60px;  // Bajar solo el texto, sin empujar el botón
+    }
+    
+    &__btn-wrapper {
+      margin-left: -90px; // 90px a la izquierda
+      margin-top: 10px;   // Vuelta a posición original (70 - 60 del padding)
+    }
+  }
+  
+  // DESKTOP: Three columns
+  @include desktop {
+    display: grid;
+    grid-template-columns: 35% 40% 25%;
+    min-height: 100vh;
+    position: relative;
+    
+    // Fondo negro columna izquierda
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 35%;
+      height: 100%;
+      background-color: $color-black;
+    }
+    
+    &__image {
+      grid-column: 2;
+      height: 100%;
+      order: 2;
+      
+      img {
+        height: 100%;
+      }
+    }
+    
+    &__title-block {
+      position: absolute;        // ← Cambiado a absolute para control total
+      left: -337px;                   // ← Desde la izquierda del bloque negro
+      top: 50%;                  // ← Punto de inicio: centro vertical
+      transform: translateY(-50%); // ← Centrado vertical
+      width: 35%;                // ← Ancho del bloque negro
+      padding: 0 60px;           // ← Padding horizontal (ajústalo en px!)
+      background: transparent;
+      z-index: 10;
+      
+      // Para ajustes finos en PIXELES, usa estas:
+      margin-top: -150px;           // ← Bajado 10px
+      margin-left: 0px;          // ← Mueve IZQUIERDA/DERECHA (px negativo izq, positivo der)
+    }
+    
+    &__title {
+      color: $color-white;
+      font-family: $font-heading;  // ← FUENTE
+      font-weight: 900;            // ← GROSOR
+      text-transform: uppercase;   // ← MAYÚSCULAS
+      font-size: 80px;             // ← Tamaño en PX
+      line-height: 0.9;
+      margin: 0;
+      text-align: right;
+      max-width: none;             // ← Sin límite de ancho
+      white-space: nowrap;         // ← Evita saltos forzados
+    }
+    
+    &__content {
+      grid-column: 3;
+      order: 3;
+      padding: 0 $spacing-xl;
+      margin-left: -8.5rem;           // ← Ajustado: 136px hacia la izquierda (10px más a la derecha)
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      top: -6rem;                      // ← Bajado 15px más (96px total)
+    }
+    
+    &__btn-wrapper {
+      margin-left: -1rem;    // ← 16px a la izquierda en móvil
+      
+      @include tablet {
+        margin-left: 0;
+      }
+    }
+  }
+  
+  // WIDE: Ajustes para pantallas grandes
+  @include wide {
+    &__title-block {
+      padding: 0 $spacing-xxxl;
+    }
+    
+    &__title {
+      font-size: 90px;
+    }
+    
+    &__content {
+      padding: 0 $spacing-xxl;
+    }
+  }
+}
+
+// ============================================
+// GALLERY INFO SECTION (Your Day at the Gallery)
+// ============================================
+.gallery-info {
+  padding: $spacing-xl $container-padding;
+  display: flex;
+  flex-direction: column;
+  
+  // Móvil: ordenar imagen primero, texto después
+  &__image {
+    order: 1;
+    margin-bottom: $spacing-lg;
+  }
+  
+  &__text {
+    order: 2;
+    margin-bottom: $spacing-lg;
+  }
+  
+  @include tablet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-lg;
+    padding: $spacing-xxl $spacing-lg;
+    align-items: flex-start;
+    
+    // Resetear orden en tablet/desktop
+    &__image,
+    &__text {
+      order: unset;
+    }
+  }
+  
+  @include desktop {
+    padding: 7.5rem $spacing-xxl;  // 120px arriba/abajo
+    gap: 7.5rem;                   // 120px entre columnas
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__text {
+    margin-bottom: $spacing-lg;
+    
+    @include tablet {
+      margin-bottom: 0;
+      order: 1;
+      padding: $spacing-lg;
+    }
+    
+    @include desktop {
+      margin-left: 10rem;
+      transform: translateY(10rem); // 160px hacia abajo
+      width: 380px;
+    }
+  }
+
+  &__title {
+    color: $color-black;
+    margin-bottom: $spacing-md;
+    max-width: none;
+    line-height: 1;
+    
+    @include desktop {
+      font-size: 3.125rem; // 50px (55 - 5)
+    }
+  }
+
+  &__description {
+    max-width: none;
+    
+    @include tablet {
+      white-space: pre-line;
+    }
+  }
+
+  &__image {
+    margin-bottom: $spacing-lg;
+    
+    @include tablet {
+      order: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin-bottom: 0;
+      position: relative;
+      overflow: visible;
+      height: 480px; // 400px base + 80px de crecimiento
+    }
+    
+    img {
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      
+      @include tablet {
+        width: calc(130% + 100px); // 50px más grande (total 100px extra)
+        height: 100%; // Llenar el contenedor de 480px
+        object-fit: cover;
+        transform: translateX(50px); // Desplazar para que crezca hacia la derecha
+        margin: 0; // Quitar centrado que restringe el crecimiento
+      }
+    }
+  }
+}
+
+// ============================================
+// GALLERY GRID SECTION
+// ============================================
+.gallery-grid {
+  padding: 0 $container-padding $spacing-xl;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: visible;
+  
+  @include tablet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1.2fr;
+    gap: $spacing-sm;
+    padding: 0 $spacing-lg $spacing-xxxl;
+    transform: translateX(3.75rem); // 60px a la derecha solo en tablet/desktop
+  }
+  
+  @include desktop {
+    padding: 0 $spacing-xxl $spacing-xxxl;
+    gap: $spacing-sm;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  // Large image left
+  &__image-large {
+    margin-bottom: $spacing-sm;
+    overflow: visible;
+    
+    @include tablet {
+      grid-row: span 2;
+      margin-bottom: 0;
+    }
+    
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      
+      @include tablet {
+        width: calc(100% + 9.375rem);
+        height: 100%; // Llenar las 2 filas del grid
+        position: relative;
+        left: -1.875rem;
+      }
+    }
+  }
+
+  // Small image top right
+  &__image-small {
+    margin-bottom: $spacing-sm;
+    
+    @include tablet {
+      margin-bottom: 0;
+    }
+    
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      
+      @include tablet {
+        height: 100%;
+        max-height: 280px;
+      }
+    }
+  }
+
+  // Black card bottom right
+  &__card {
+    background-color: $color-black;
+    padding: $spacing-lg;
+    
+    @include tablet {
+      padding: $spacing-lg;
+    }
+    
+    @include desktop {
+      padding: $spacing-xl;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+
+  &__card-title {
+    color: $color-white;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__card-text {
+    color: $color-white;
+    white-space: pre-line; // Respetar saltos <br>
+    text-align: left;
+    
+    @include tablet {
+      white-space: pre-line; // Mantener saltos <br> en tablet
+      text-align: left;
+    }
+  }
+}
+
+// ============================================
+// FOOTER
+// ============================================
+.footer {
+  background-color: $color-black;
+  padding: $spacing-xl $container-padding;
+  
+  @include tablet {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 4rem;
+    padding: $spacing-lg $spacing-xl; // Más estrecho (reduce padding vertical)
+    align-items: flex-start;
+    width: 100%;
+    max-width: none;
+  }
+  
+  @include desktop {
+    padding: 3.5rem $spacing-xxl; // Reducido de 80px a 56px
+    gap: 10rem;
+    width: auto;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  &__logo {
+    margin-bottom: $spacing-md;
+    
+    @include tablet {
+      margin-bottom: 0;
+      margin-left: 0; // Quitar margen que comprime el texto
+    }
+
+    svg {
+      width: 13.4375rem; // 215px (195 + 20)
+      height: 4.5rem;
+    }
+  }
+
+  &__info {
+    color: $color-white;
+    margin-bottom: $spacing-md;
+    max-width: 27.8125rem;
+    font-size: 1.125rem; // Texto más grande
+    line-height: 1.8;
+    white-space: pre-line; // Respetar saltos <br> exactos en móvil
+    
+    @include tablet {
+      margin-bottom: 0;
+      max-width: 28rem;
+      white-space: normal;
+
+      br {
+        display: none;
+      }
+    }
+    
+    @include desktop {
+      max-width: 30rem;
+    }
+  }
+
+  &__social {
+    margin-top: $spacing-lg;
+    
+    @include tablet {
+      margin-top: 0;
+      justify-self: end;
+      margin-right: 0; // Quitar margen que comprime el texto
+    }
+  }
+
+  // Gold variant for Location page
+  &--gold {
+    background-color: $color-gold;
+
+    .footer__info {
+      color: $color-black;
+    }
+
+    .footer__social {
+      @include tablet {
+        justify-self: end;
+      }
+    }
+
+    .social-icons__link {
+      color: $color-black;
+
+      &:hover,
+      &:focus {
+        color: $color-white;
+      }
+    }
+  }
+}
+
+// ============================================
+// LOCATION PAGE STYLES
+// ============================================
+.location {
+  // Map section
+  &__map {
+    position: relative;
+    width: 100%;
+    height: 34.375rem;
+    background-color: $color-light-gray;
+    overflow: hidden;
+    
+    @include tablet {
+      height: 37.5rem;
+    }
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  // Map Pin
+  &__pin {
+    position: absolute;
+    top: 35%;
+    left: calc(52% + 25px); // Mover 25px a la derecha solo en móvil
+    transform: translate(calc(-50% - 1.9375rem), calc(-100% + 8.4375rem)); // 31px izq, 135px abajo
+    z-index: 10;
+    
+    @include tablet {
+      left: calc(52% + 19px); // 6px más a la izquierda que en móvil
+    }
+    
+    img {
+      width: 4.125rem;
+      height: 5.5rem;
+    }
+    
+    // Punto dorado dentro de la chincheta
+    &::after {
+      content: '';
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 1.5rem; // 24px (más grande)
+      height: 1.5rem;
+      background-color: $color-gold;
+      border-radius: 50%;
+    }
+  }
+
+  // Info section
+  &__info {
+    background-color: $color-black;
+    padding: $spacing-xl $container-padding;
+    
+    @include tablet {
+      display: grid;
+      grid-template-columns: auto 1fr; // Ajustar columnas al contenido
+      gap: $spacing-xxl; // Más espacio entre columnas
+      padding: $spacing-xxl $spacing-xl;
+      align-items: flex-start;
+    }
+    
+    @include desktop {
+      padding: $spacing-xxxl $spacing-xxl;
+      gap: 13.75rem;
+    }
+  }
+
+  &__title {
+    color: $color-white;
+    margin-bottom: $spacing-lg;
+    
+    @include tablet {
+      margin-bottom: 0;
+      margin-left: 0;
+      font-size: 3.125rem; // 50px
+    }
+  }
+
+  &__details {
+    color: $color-white;
+    
+    @include tablet {
+      margin-left: 0; // Independiente del título - ajustar aquí
+    }
+  }
+
+  &__address {
+    color: $color-gold;
+    font-family: $font-heading;
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: $spacing-xs;
+    
+    @include tablet {
+      font-size: 1.75rem; // 28px
+      margin-left: 0; // Quitar margen negativo
+    }
+  }
+
+  &__city,
+  &__zip,
+  &__country {
+    font-family: $font-body;
+    font-size: 1.125rem;
+    font-weight: 300;
+    
+    @include tablet {
+      margin-left: 0;
+      font-size: 1rem; // 16px
+    }
+    line-height: 1.5556;
+    color: $color-white;
+  }
+
+  &__description {
+    margin-top: $spacing-lg;
+    color: $color-white;
+    font-weight: 300;
+    line-height: 1.4;
+    
+    @include tablet {
+      margin-left: 0;
+      font-size: 1rem; // 16px
+      line-height: 1.3;
+    }
+  }
+}

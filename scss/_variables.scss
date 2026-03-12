@@ -1,0 +1,55 @@
+// ============================================
+// VARIABLES - Modern Art Gallery
+// ============================================
+
+// Colors (Official Specs)
+$color-black: #151515;
+$color-dark-gray: #444444;
+$color-gold: #d5966c;
+$color-white: #ffffff;
+$color-light-gray: #f2f2f2;
+
+// Typography
+$font-heading: 'Big Shoulders Display', sans-serif;
+$font-body: 'Outfit', sans-serif;
+
+// Font Sizes (Official Specs)
+// Heading XL: 96px / 88px line-height
+// Heading L: 70px / 70px line-height  
+// Body M: 22px / 32px line-height
+// Body S: 18px / 28px line-height
+
+$font-size-h1-mobile: 3.75rem;    // 60px
+$font-size-h1-tablet: 4.375rem;   // 70px (Heading L)
+$font-size-h1-desktop: 6rem;      // 96px (Heading XL)
+
+$font-size-h2-mobile: 3.125rem;   // 50px
+$font-size-h2-tablet: 3.4375rem;  // 55px
+$font-size-h2-desktop: 3.75rem;   // 60px
+
+$font-size-h3-mobile: 3.125rem;   // 50px
+$font-size-h3-tablet: 3.4375rem;  // 55px
+
+$font-size-body-mobile: 1.125rem; // 18px (Body S)
+$font-size-body-desktop: 1.375rem; // 22px (Body M)
+
+$font-size-button: 1.25rem;       // 20px
+$font-size-nav: 0.875rem;         // 14px
+
+// Spacing
+$spacing-xs: 1rem;      // 16px
+$spacing-sm: 1.5rem;    // 24px
+$spacing-md: 2rem;      // 32px
+$spacing-lg: 2.5rem;    // 40px
+$spacing-xl: 3rem;      // 48px
+$spacing-xxl: 4rem;     // 64px
+$spacing-xxxl: 6.25rem; // 100px
+
+// Container
+$container-max-width: 1440px;
+$container-padding: 1rem;
+
+// Breakpoints
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-wide: 1200px;

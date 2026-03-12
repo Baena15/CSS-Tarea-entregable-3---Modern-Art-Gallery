@@ -1,0 +1,197 @@
+// ============================================
+// COMPONENTS - Modern Art Gallery
+// ============================================
+
+// Button with arrow - NUEVO DISEÑO
+.btn {
+  display: inline-flex;
+  align-items: stretch;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  height: 3.5rem;              // ← Altura más pequeña en móvil (56px)
+  
+  @include tablet {
+    height: 4.5rem;            // 72px en tablet/desktop
+  }
+
+  &__text {
+    @include button-text;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.5rem;           // ← Menos padding en móvil
+    background-color: $color-black;
+    color: $color-white;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+    letter-spacing: 0.18em;
+    height: 100%;
+    font-size: 1rem;             // ← Tamaño más pequeño en móvil
+    
+    @include tablet {
+      padding: 0 2rem;
+      font-size: 1.25rem;        // 20px en tablet/desktop
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;               // ← Más pequeño en móvil (56px)
+    height: 3.5rem;
+    background-color: $color-gold;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0;
+
+    svg {
+      width: 0.5rem;
+      height: 1.5rem;
+    }
+    
+    @include tablet {
+      width: 4.5rem;             // 72px en tablet/desktop
+      height: 4.5rem;
+    }
+  }
+
+  // Variants
+  &--primary {
+    .btn__text {
+      background-color: $color-black;
+    }
+    .btn__icon {
+      background-color: $color-gold;
+    }
+  }
+
+  &--secondary {
+    .btn__text {
+      background-color: $color-gold;
+    }
+    .btn__icon {
+      background-color: $color-black;
+    }
+  }
+
+  // Hover states
+  &:hover,
+  &:focus {
+    &.btn--primary {
+      .btn__text {
+        background-color: $color-gold;
+      }
+      .btn__icon {
+        background-color: $color-black;
+      }
+    }
+
+    &.btn--secondary {
+      .btn__text {
+        background-color: $color-black;
+      }
+      .btn__icon {
+        background-color: $color-gold;
+      }
+    }
+  }
+}
+
+// Social icons
+.social-icons {
+  display: flex;
+  gap: 0.75rem;
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem; // Iconos más pequeños
+    height: 1.25rem;
+    transition: opacity 0.3s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      // Invertir iconos negros a blancos para footer negro
+      filter: brightness(0) invert(1);
+    }
+
+    &:hover,
+    &:focus {
+      opacity: 0.7;
+    }
+  }
+}
+
+// Back button (for location page)
+.btn-back {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  cursor: pointer;
+  z-index: 100;
+
+  &__text {
+    @include button-text;
+    padding: 0 1.5rem;
+    height: 4.5rem; // Altura fija igual al icono
+    display: flex;
+    align-items: center;
+    background-color: $color-black;
+    color: $color-white;
+    transition: background-color 0.3s ease;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    
+    @include tablet {
+      padding: 0 2.1875rem;
+      font-size: $font-size-button;
+      letter-spacing: 0.2273em;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 4.5rem; // Altura fija igual al texto
+    background-color: $color-gold;
+    transition: background-color 0.3s ease;
+
+    svg {
+      width: 0.5rem;
+      height: 1.5rem;
+      transform: rotate(180deg);
+    }
+  }
+
+  &:hover,
+  &:focus {
+    .btn-back__text {
+      background-color: $color-gold;
+    }
+    .btn-back__icon {
+      background-color: $color-black;
+    }
+  }
+
+  // Position adjustments for tablet/desktop
+  @include tablet {
+    left: 2.4375rem;
+  }
+
+  @include desktop {
+    left: 9.75rem;
+  }
+}
+
+// Social icons for gold footer (no filter needed - icons are already black)
+.footer--gold .social-icons__link img {
+  filter: none;
+}
